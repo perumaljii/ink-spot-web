@@ -1,0 +1,107 @@
+body{
+  font-family: cursive !important;
+}
+
+.nav-bar{
+  height: 50px;
+  background-color: #f8f9fa;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.logo{
+  font-size: 22px;
+  margin-left: 20px;
+  color: #156d12;
+
+}
+
+
+.search-box{
+  margin: 5px;
+  margin-top: 6px;
+  position: relative;
+}
+
+.search-box input{
+  border: 1px solid #cccccd;
+  padding: 5px;
+  border-radius: 10px;
+  background-color: #ffff;
+  padding-left: 10px;
+}
+
+.btn-sign-in{
+  background-color: #156d12;
+  padding: 7px 40px 7px 40px;
+  color: #ffff;
+  border-radius: 25px;
+  font-weight: 500;
+  max-width: 200px;
+  margin-left: 5rem;
+}
+
+.login-page{
+  display: flex;
+  flex-direction: column;
+  margin-top: 3rem;
+}
+
+.login-page input{
+  padding: 5px;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  border-bottom: 2px solid #cccccd;
+  max-width: 400px;
+  outline: none;
+  margin-bottom: 1rem;
+}
+
+.login-page a{
+  margin-bottom: 2rem;
+  text-align: end;
+}
+
+.new-account-btn{
+  color: #205fc9;
+  border: none;
+  outline: none;
+  background-color: #ffff;
+}
+
+.user-img{
+  border-radius: 50%;
+  width: 200px;
+  height: 200px;
+  object-fit:cover;
+  border: 2px solid #156d12;
+}
+
+
+.user-profile-in-form{
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+.user-profile-in-form input{
+  border: 1px solid #205fc9;
+  padding: 10px;
+  border-top: none;
+  border-right: none;
+  border-left: none;
+  border-bottom: 2px solid #cccccd;
+  outline: none;
+  
+}
+
+.update-profile-btn{
+  padding: 10px;
+  background-color: #156d12;
+  border-radius: 10px;
+  color: #ffff;
+  margin-top: 2rem;
+  width: 50%;
+}
+
