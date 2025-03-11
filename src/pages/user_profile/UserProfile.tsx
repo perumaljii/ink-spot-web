@@ -1,8 +1,6 @@
 
-import UserProfileForm from "@/components/ui/UserProfileForm";
-import UserImg from  "../assets/images/user.jpg"
-
-
+import UserProfileForm from "@/pages/user_profile/UserProfileForm";
+import UserImg from  "../../assets/images/user.jpg"
 
 const UserProfile: React.FC = () => {
   return(

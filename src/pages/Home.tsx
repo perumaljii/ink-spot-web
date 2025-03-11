@@ -1,4 +1,4 @@
-import LoginPage from '@/components/ui/LoginPage';
+import LoginPage from '@/pages/authentication/LoginPage';
 import LandingImg from '../assets/images/landing_page.jpg'
 
 const Home: React.FC = () => {
