@@ -78,9 +78,16 @@ body{
 }
 
 .login-page{
+  margin-top: 3rem;
+}
+
+.login-form{
   display: flex;
   flex-direction: column;
-  margin-top: 3rem;
+}
+
+.error-msg{
+  color: red;
 }
 
 .login-page input{

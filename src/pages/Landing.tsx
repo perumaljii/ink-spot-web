@@ -1,7 +1,7 @@
-import LoginPage from '@/pages/authentication/LoginPage';
+import AuthPage from '@/pages/authentication/Auth';
 import LandingImg from '../assets/images/landing_page.jpg'
 
-const Home: React.FC = () => {
+const LandingPage: React.FC = () => {
   return(
     <>
     <section className="home-section">
@@ -12,8 +12,8 @@ const Home: React.FC = () => {
           </div>
           <div className='col-lg-1'></div>
           <div className="col-lg-4">
-            <p style={{marginTop: '7rem', fontSize: '20px', fontWeight: 'bold'}}>Welcome to oursite...</p>
-            <LoginPage/>
+            <p style={{marginTop: '7rem', fontSize: '20px', fontWeight: 'bold'}}>Welcome to <span style={{color: '#156d12'}}>Ink Spot</span>...</p>
+            <AuthPage/>
           </div>
           <div className='col-lg-1'></div>
         </div>
@@ -23,4 +23,4 @@ const Home: React.FC = () => {
   );
 }
 
-export default Home;
+export default LandingPage;

@@ -1,8 +1,9 @@
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {faSearch,faPenToSquare, faBell } from "@fortawesome/free-solid-svg-icons";
+import {faSearch } from "@fortawesome/free-solid-svg-icons";
 import { Outlet, useNavigate } from "react-router-dom";
 import ProfileImg from "../assets/images/profile.jpg";
+import { faBell, faPenToSquare } from "@fortawesome/free-regular-svg-icons";
 import {
   DropdownMenu,
   DropdownMenuContent,

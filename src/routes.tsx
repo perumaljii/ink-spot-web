@@ -1,8 +1,9 @@
 
 import { useRoutes } from "react-router-dom";
-import Home from "./pages/Home";
+import LandingPage from "./pages/Landing";
 import UserProfile from "./pages/user_profile/UserProfile";
 import Navbar from "./layouts/Navbar";
+import DashBoard from "./pages/DashBoard";
 
 const AppRouter = () => {
   return useRoutes([
@@ -10,9 +11,11 @@ const AppRouter = () => {
       path: "/", element: <Navbar/>,
       children: [
         {
-          path: "/", element: <Home/>
+          path: "/", element: <LandingPage/>
         },{
           path: "user-profile", element: <UserProfile/>
+        },{
+          path: "dashboard", element: <DashBoard/>
         }
       ]
     }
