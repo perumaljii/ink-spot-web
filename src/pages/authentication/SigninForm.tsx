@@ -3,10 +3,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {SignInAccount} from "../../services/api"
 import {signInFormSchema } from "@/schemas/formSchema";
 import { useNavigate } from "react-router-dom";
+import {useDispatch} from "react-redux";
+import {login} from "../../redux/slices/authSlice"
+import { AppDispatch } from "@/redux/store";
+import {toast} from "sonner"
 
 
 const SignInForm: React.FC = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch<AppDispatch>();
 
   const {register, handleSubmit, formState: {errors}} = useForm<formType>({
     resolver: zodResolver(signInFormSchema)
@@ -18,10 +23,22 @@ const SignInForm: React.FC = () => {
     try{
       const response = await SignInAccount(data);
       if(response?.status === 200 || response?.status === 201){
-        navigate("/dashboard");
+        const authHeader = response.headers.authorization;
+        if(authHeader && authHeader.startsWith("Bearer ")){
+          const authToken = authHeader.split(" ")[1];
+          dispatch(login({authtoken: authToken}));
+          navigate("/dashboard");
+          toast.success("Login successfully!");
+        }
       }
-    }catch(error: any){
-      console.log(error.message);
+    }catch(error: unknown){
+      if(error instanceof Error){
+        if(error.message.includes('401')){
+          toast.error("Invalid Email or Password!")
+        }
+      }else{
+        console.log("An unknown error occurred");
+      }
     } 
   }
 

@@ -3,10 +3,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {createAccount} from "../../services/api"
 import { signUpFormSchema} from "@/schemas/formSchema";
 import { useNavigate } from "react-router-dom";
+import {toast} from "sonner";
+import { useDispatch } from "react-redux";
+import { login } from "@/redux/slices/authSlice";
 
 const SignUpForm :React.FC = () => {
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   type formType = Zod.infer<typeof signUpFormSchema>;
 
@@ -18,12 +22,17 @@ const SignUpForm :React.FC = () => {
     try{
       const response = await createAccount(data);
       if(response?.status == 200 || response?.status == 201){
+        const authHeader = response.headers.authorization;
+        if(authHeader && authHeader.startsWith("Bearer ")){
+          const authToken = authHeader.split(" ")[1];
+          dispatch(login({authtoken: authToken}));
+        }
         navigate("/dashboard");
+        toast.success("Account Created Successfully!");
       }
-    }catch(error: any){
-      console.log(error.message);
+    }catch{
+      toast.error("Something Went Wrong!");
     }
-
   })
 
   return(

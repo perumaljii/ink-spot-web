@@ -8,3 +8,11 @@ export interface SignInUser{
   email: string,
   password: string
 }
+
+export interface UserProfile{
+  first_name: string | null,
+  last_name: string | null,
+  email: string | null,
+  nick_name: string | null,
+  dob: Date | undefined
+}

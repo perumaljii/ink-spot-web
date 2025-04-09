@@ -1,5 +1,5 @@
 import AuthPage from '@/pages/authentication/Auth';
-import LandingImg from '../assets/images/landing_page.jpg'
+import LandingImg from '../../assets/images/landing_page.jpg'
 
 const LandingPage: React.FC = () => {
   return(

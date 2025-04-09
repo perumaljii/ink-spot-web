@@ -2,6 +2,7 @@ body{
   font-family: cursive !important;
 }
 
+
 .nav-bar{
   height: 50px;
   background-color: #f8f9fa;
@@ -50,8 +51,14 @@ body{
 
 .nav-right-icon{
   margin-left:25px;
-  margin-right: 25px;
   font-size: 20px;
+  color: #cccccd;
+}
+
+.nav-right-icon2{
+  margin-left:25px;
+  font-size: 20px;
+  margin-right: 25px;
   color: #cccccd;
 }
 
@@ -147,3 +154,83 @@ body{
   width: 50%;
 }
 
+.dashboard-header{
+  display: flex;
+  border: 1px solid #f2f2f2;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  padding: 10px;
+}
+
+.dashboard-header li{
+  padding: 15px;
+}
+
+ul{
+  padding-left: 0rem !important;
+}
+
+.image-box{
+  height: 150px;
+  width: 200px;
+  overflow: hidden;
+  margin-top: 3rem;
+  margin-left: 1rem;
+}
+
+.image-box img{
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border-radius: 10px;
+}
+
+.blog-title{
+  margin-top: 10px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.dashboard-right-card1{
+  background-color: #c4e2ff;
+  padding: 25px 0px 25px 20px !important;
+}
+
+
+.follow-img{
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 20px;
+}
+
+.follow-btn{
+  font-size: 14px;
+  border: 1px solid #156d12;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  border-radius: 20px 20px 20px 20px;
+  padding-right: 20px;
+  padding-left: 20px;
+  margin-left: 2px;
+}
+
+.follow-dis{
+  font-size: 13px;
+  color: #5A5A5A;
+}
+
+.dashboard-right-card2{
+  margin-top: 3rem;
+}
+
+.blog-list-content{
+  display: flex;
+  margin-top: 2rem;
+  border: 1px solid #f2f2f2;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}

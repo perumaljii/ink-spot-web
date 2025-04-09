@@ -1,21 +1,24 @@
 
 import { useRoutes } from "react-router-dom";
-import LandingPage from "./pages/Landing";
+import LoginMainPage from "./pages/authentication/LoginMainPage";
 import UserProfile from "./pages/user_profile/UserProfile";
 import Navbar from "./layouts/Navbar";
-import DashBoard from "./pages/DashBoard";
+import DashBoard from "./pages/dashboard/DashBoardContent";
+import ProtectedRoute from "./ProtectedRoute";
 
 const AppRouter = () => {
   return useRoutes([
     {
-      path: "/", element: <Navbar/>,
+      path: '/', element: <Navbar/>,
       children: [
-        {
-          path: "/", element: <LandingPage/>
-        },{
-          path: "user-profile", element: <UserProfile/>
-        },{
-          path: "dashboard", element: <DashBoard/>
+        {path: "/", element: <LoginMainPage/>},
+
+        {path: "/", element: <ProtectedRoute/>,
+          children: [
+            {path: "user-profile", element: <UserProfile/>},
+            {path: "dashboard", element: <DashBoard/>},
+          ]
+
         }
       ]
     }

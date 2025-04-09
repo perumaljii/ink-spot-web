@@ -13,3 +13,11 @@ export const signInFormSchema = z.object({
   email: z.string().min(1, "Email is required").email("Invalid Email"),
   password: z.string().nonempty("Password is required")
 });
+
+
+export const userProfileFormSchema = z.object({
+  first_name: z.preprocess((val) => val ?? "", z.string().min(1, "First name is required")),
+  last_name: z.preprocess((val) => val ?? "", z.string().min(1, "Last name is required")),
+  email: z.preprocess((val) => val ?? "", z.string().min(1, "email is required").email("Invalid Email")),
+  nick_name: z.preprocess((val) => val ?? "", z.string().min(1, "Nick name is required"))
+});
