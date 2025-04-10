@@ -5,6 +5,7 @@ import UserProfile from "./pages/user_profile/UserProfile";
 import Navbar from "./layouts/Navbar";
 import DashBoard from "./pages/dashboard/DashBoardContent";
 import ProtectedRoute from "./ProtectedRoute";
+import BlogEditor from "./pages/dashboard/Editor";
 
 const AppRouter = () => {
   return useRoutes([
@@ -17,6 +18,7 @@ const AppRouter = () => {
           children: [
             {path: "user-profile", element: <UserProfile/>},
             {path: "dashboard", element: <DashBoard/>},
+            {path: "new-blog", element: <BlogEditor/>},
           ]
 
         }

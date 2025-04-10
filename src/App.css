@@ -234,3 +234,17 @@ ul{
   border-left: none;
   border-right: none;
 }
+
+.text-editor-head{
+  font-weight: bold;
+  margin: 10px;
+}
+
+.blog-note-btn{
+  padding: 5px 10px 5px 10px;
+  background-color: #156d12;
+  color: #ffff;
+  margin-left: 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
