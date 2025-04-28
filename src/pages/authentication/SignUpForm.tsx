@@ -50,7 +50,7 @@ const SignUpForm :React.FC = () => {
         <input type="password" {...register("password_confirmation")}/>{errors.password_confirmation && <p className="error-msg">{errors.password_confirmation.message}</p>}
 
         <a href="">Forget Password?</a>
-        <button type="submit" className="btn-sign-in">SignUp</button>
+        <button type="submit" className="btn-primary">SignUp</button>
 
     </form>
   )

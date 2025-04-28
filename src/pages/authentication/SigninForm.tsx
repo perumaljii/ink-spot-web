@@ -52,7 +52,7 @@ const SignInForm: React.FC = () => {
       <input type = "password" {...register("password")}/>
       {errors.password && <p className="error-msg">{errors.password.message}</p>}
       <a href="">Forget Password?</a>
-      <button type="submit" className="btn-sign-in">SignIn</button>
+      <button type="submit" className="btn-primary">SignIn</button>
   </form>
   );
 }

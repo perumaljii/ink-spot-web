@@ -18,7 +18,7 @@ const AppRouter = () => {
           children: [
             {path: "user-profile", element: <UserProfile/>},
             {path: "dashboard", element: <DashBoard/>},
-            {path: "new-blog", element: <BlogEditor/>},
+            {path: "new-story", element: <BlogEditor/>},
           ]
 
         }

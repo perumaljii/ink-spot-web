@@ -58,8 +58,7 @@ const Navbar: React.FC = () => {
           <FontAwesomeIcon icon={faSearch} style={{position: 'absolute', top: '13px', right: '10px', left: '8rem', color:'#cccccd'}}/>
         </div>
         <div className="right-nav-cont">
-          <FontAwesomeIcon icon={faPenToSquare} className="nav-right-icon"/>
-          <p>Write</p>
+          <Link to="/new-story"><FontAwesomeIcon icon={faPenToSquare} className="nav-right-icon"/>Write</Link>
           <FontAwesomeIcon icon={faBell} className="nav-right-icon2"/>
           <DropdownMenu>
             <DropdownMenuTrigger><img src={ProfileImg} alt="profile-img" className="profile-img"/></DropdownMenuTrigger>

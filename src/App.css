@@ -38,10 +38,11 @@ body{
   margin-top: 10px;
   cursor: pointer;
 }
-.right-nav-cont p{
+.right-nav-cont a{
   display: inline-block;
   font-size: 15px;
   color: #cccccd;
+  text-decoration: none;
 }
 
 .right-nav-cont img{
@@ -74,8 +75,8 @@ body{
   margin-left: 1rem;
 }
 
-.btn-sign-in{
-  background-color: #156d12;
+.btn-primary{
+  background-color: #156d12 !important;
   padding: 7px 40px 7px 40px;
   color: #ffff;
   border-radius: 25px;
@@ -94,7 +95,7 @@ body{
 }
 
 .error-msg{
-  color: red;
+  color: #f44336;
 }
 
 .login-page input{
@@ -242,6 +243,7 @@ ul{
 }
 
 .blog-note-btn{
+  min-width: 60px;
   padding: 5px 10px 5px 10px;
   background-color: #156d12;
   color: #ffff;
@@ -260,4 +262,8 @@ ul{
   outline: none !important;
   border: none !important;
   box-shadow: none !important;
+}
+
+.category-opt label{
+  margin: 0px 10px 10px 10px;
 }

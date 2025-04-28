@@ -3,6 +3,7 @@ import StarterKit from '@tiptap/starter-kit';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faRotateLeft, faArrowRotateRight, faCode, faList} from '@fortawesome/free-solid-svg-icons';
 import { useState } from 'react';
+import {PublishBlogDialog} from './PublishBlogDialog';
 
 const BlogEditor: React.FC = () => {
 
@@ -16,7 +17,7 @@ const BlogEditor: React.FC = () => {
       showPreview ? (<>
       <div className="rounded-md max-w-3xl ml-auto mt-5">
         <button className='blog-note-btn' onClick={()=> setShowPreview(prev => !prev)}>Edit</button>
-        <button className='blog-note-btn'>Publish</button>
+        <PublishBlogDialog/>
       </div>
       <div
         className="p-4 rounded-md max-w-3xl mx-auto mt-2"
@@ -39,7 +40,7 @@ const BlogEditor: React.FC = () => {
             <button onClick={() => editor?.chain().focus().undo().run()} className='text-editor-head'><FontAwesomeIcon icon={faRotateLeft} /></button>
             <button onClick={() => editor?.chain().focus().redo().run()} className='text-editor-head'><FontAwesomeIcon icon={faArrowRotateRight} /></button>
             <button className='blog-note-btn' onClick={()=> setShowPreview(prev => !prev)}>Preview</button>
-            <button className='blog-note-btn'>Publish</button>
+            <PublishBlogDialog/>
           </div>
           <EditorContent editor={editor}/>
         </div>
