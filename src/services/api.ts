@@ -35,3 +35,7 @@ export const updateUserProfile = async(token: string | null, params: UserProfile
   return api.patch("api/update_user_profile", {user: params},{headers: {Authorization: `Bearer ${token}`.trim()}})
 }
 
+export const getCategoryList = async (token: string | null) => {
+  return api.get("/api/category_lists", {headers: {Authorization: `Bearer ${token}`.trim()}})
+} 
+

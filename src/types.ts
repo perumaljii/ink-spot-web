@@ -16,3 +16,8 @@ export interface UserProfile{
   nick_name: string | null,
   dob: Date | undefined
 }
+
+export interface Category{
+  id: number,
+  name: string
+}

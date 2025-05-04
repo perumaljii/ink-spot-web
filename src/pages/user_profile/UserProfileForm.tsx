@@ -50,6 +50,8 @@ const UserProfileForm: React.FC = () => {
         if(error.message.includes("401")){
           dispatch(logout());
           console.log(authToken);
+        }else{
+          console.log("Something Went Wrong");
         }
       }else{
         console.log("error while fetching user profile data ");
