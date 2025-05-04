@@ -7,9 +7,15 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { useState } from "react"
+import { useState } from "react";
+import { Editor } from '@tiptap/react';
+import * as React from 'react';
 
-export function PublishBlogDialog() {
+interface PublishBlogDialogComponent{
+  textContent: Editor | null;
+}
+
+function PublishBlogDialog({textContent}: PublishBlogDialogComponent) {
   const [selectedOption, setSelectedOption] = useState<string>('General');
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -18,8 +24,12 @@ export function PublishBlogDialog() {
 
   const categories = ['General', 'Lifestyle', 'Technology', 'Health & Fitness', 'Business', 'Travel'];
 
-  const handleSubmit = () => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     console.log(selectedOption)
+    console.log(typeof textContent);
+    console.log(textContent?.getHTML());
+
   }
   return (
     <Dialog>
@@ -36,14 +46,16 @@ export function PublishBlogDialog() {
         <div className="grid">
           <form onSubmit={handleSubmit}>
             <div className="category-opt">
+              <div style={{textAlign: 'center', marginBottom: '1rem'}}>
               {
                 categories.map((l, index) => (
-                  <label>
-                  <input type="radio" value= {l} checked={selectedOption === l} onChange={handleChange} key = {index}/>
+                  <label key={index}>
+                  <input type="radio" value= {l} checked={selectedOption === l} onChange={handleChange}/>
                   {l}
                 </label>
                 )) 
               }
+              </div>
               <DialogFooter>
                   <button type="submit" className="btn-primary" style={{marginTop: '1rem'}}>Publish Now</button>
               </DialogFooter>
@@ -54,3 +66,5 @@ export function PublishBlogDialog() {
     </Dialog>
   )
 }
+
+export const PublishBlogDialogBox = React.memo(PublishBlogDialog);

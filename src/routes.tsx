@@ -5,7 +5,7 @@ import UserProfile from "./pages/user_profile/UserProfile";
 import Navbar from "./layouts/Navbar";
 import DashBoard from "./pages/dashboard/DashBoardContent";
 import ProtectedRoute from "./ProtectedRoute";
-import BlogEditor from "./pages/dashboard/Editor";
+import BlogEditor from "./pages/new_blog/BlogEditor";
 
 const AppRouter = () => {
   return useRoutes([
