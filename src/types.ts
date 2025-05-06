@@ -21,3 +21,10 @@ export interface Category{
   id: number,
   name: string
 }
+
+export interface BlogPost{
+  category_id: number,
+  content: string,
+  title: string,
+  status: number
+}

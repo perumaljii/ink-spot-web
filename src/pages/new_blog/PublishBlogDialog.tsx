@@ -10,11 +10,13 @@ import {
 import { useState, useEffect } from "react";
 import { Editor } from '@tiptap/react';
 import * as React from 'react';
-import { getCategoryList } from "@/services/api";
+import { getCategoryList, saveNewBlogPost } from "@/services/api";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
-import { Category } from "@/types";
+import { BlogPost, Category } from "@/types";
 import { logout } from "@/redux/slices/authSlice";
+import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
 
 interface PublishBlogDialogComponent {
   textContent: Editor | null;
@@ -26,6 +28,9 @@ function PublishBlogDialog({ textContent }: PublishBlogDialogComponent) {
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedOption(event.target.value);
   }
+
+  const navigate = useNavigate();
+
 
   const dispatch = useDispatch<AppDispatch>();
   const authToken = useSelector((state: RootState) => state.auth.token);
@@ -56,12 +61,37 @@ function PublishBlogDialog({ textContent }: PublishBlogDialogComponent) {
   }, []);
 
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit =  async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    console.log(selectedOption);
-    const key = categoryData.find((label) => label.name === selectedOption)?.id
-    console.log(key);
-    console.log(textContent?.getHTML());
+    const categoryId = categoryData.find((label) => label.name === selectedOption)?.id
+    const doc = textContent?.getJSON();
+    const firstNode = doc?.content?.[0];
+    const blogTitle = firstNode?.content?.[0].text;
+    const blogContent = textContent?.getHTML();
+
+    const data: BlogPost  = {
+      category_id: categoryId ?? 0,
+      content: blogContent ?? "",
+      title: blogTitle ?? "",
+      status: 1
+    }
+
+    try{
+      const response = await saveNewBlogPost(authToken, data);
+      if(response?.status === 200 || response?.status === 201){
+        navigate("/dashboard");
+        toast.success("Blog published successfully!");
+
+      }
+    }catch(error: unknown){
+      if(error instanceof Error){
+        if(error.message.includes("401")){
+          dispatch(logout());
+        }else{
+          toast.error("Something Went Wrong!");
+        }
+      }
+    }
 
   }
   return (

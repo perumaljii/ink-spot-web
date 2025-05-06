@@ -2,7 +2,7 @@ import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faRotateLeft, faArrowRotateRight, faCode, faList} from '@fortawesome/free-solid-svg-icons';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {PublishBlogDialogBox} from './PublishBlogDialog';
 
 const BlogEditor: React.FC = () => {
@@ -10,8 +10,14 @@ const BlogEditor: React.FC = () => {
   const [showPreview, setShowPreview] = useState<boolean>(false);
   const editor = useEditor({
     extensions: [StarterKit],
-    content: '<h3>Hello Start writing your blog...</h3>',
+    content: '<h3>Untitled story</h3>',
   });
+
+  useEffect(()=>{
+    if(editor){
+      editor.commands.focus('end');
+    }
+  },[editor]);
 
   return (
       showPreview ? (<>
