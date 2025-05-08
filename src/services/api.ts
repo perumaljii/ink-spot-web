@@ -1,6 +1,6 @@
 
 import axios from "axios";
-import {SignUpUser, SignInUser, UserProfile} from "../types"
+import {SignUpUser, SignInUser, UserProfile, BlogPostCreateParams} from "../types"
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_BACKEND_URL,
@@ -33,5 +33,13 @@ export const getUserProfile = async(token: string | null) => {
 
 export const updateUserProfile = async(token: string | null, params: UserProfile) => {
   return api.patch("api/update_user_profile", {user: params},{headers: {Authorization: `Bearer ${token}`.trim()}})
+}
+
+export const getCategoryList = async (token: string | null) => {
+  return api.get("/api/category_lists", {headers: {Authorization: `Bearer ${token}`.trim()}})
+}
+
+export const saveNewBlogPost = async (token: string | null, params: BlogPostCreateParams) => {
+  return api.post("/api/blog_posts", {blog_post: params}, {headers: {Authorization: `Bearer ${token}`.trim()}})
 }
 

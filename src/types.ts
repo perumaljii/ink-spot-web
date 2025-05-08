@@ -16,3 +16,15 @@ export interface UserProfile{
   nick_name: string | null,
   dob: Date | undefined
 }
+
+export interface Category{
+  id: number,
+  name: string
+}
+
+export interface BlogPost{
+  category_id: number,
+  content: string,
+  title: string,
+  status: number
+}
