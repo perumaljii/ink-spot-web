@@ -6,6 +6,7 @@ import Navbar from "./layouts/Navbar";
 import DashBoard from "./pages/dashboard/DashBoardContent";
 import ProtectedRoute from "./ProtectedRoute";
 import BlogEditor from "./pages/new_blog/BlogEditor";
+import BlogView from "./pages/dashboard/BlogView";
 
 const AppRouter = () => {
   return useRoutes([
@@ -19,6 +20,7 @@ const AppRouter = () => {
             {path: "user-profile", element: <UserProfile/>},
             {path: "dashboard", element: <DashBoard/>},
             {path: "new-story", element: <BlogEditor/>},
+            {path: "/blog/:id", element: <BlogView/>},
           ]
 
         }

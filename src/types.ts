@@ -23,8 +23,28 @@ export interface Category{
 }
 
 export interface BlogPost{
+  id: number,
   category_id: number,
   content: string,
   title: string,
   status: number
+}
+
+export interface BlogPostList{
+  attributes: {
+    id: number,
+    user_id: number,
+    category_id: number,
+    title: string | null,
+    content: string,
+    status: string
+  }
+}
+
+export interface BlogPostSummary{
+ blog_post:{
+  blog_id: number,
+  blog_title: string | null,
+  blog_summary: string
+ }
 }
