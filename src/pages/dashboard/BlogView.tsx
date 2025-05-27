@@ -5,6 +5,7 @@ import { BlogPost } from "@/types";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
+import FollowerList from "./FollowerList";
 
 
 const BlogView: React.FC = () => {
@@ -35,11 +36,16 @@ const BlogView: React.FC = () => {
   }, [])
 
   return(
-    
+    <div style={{marginTop: '3rem'}}  className="p-4 rounded-md max-w-3xl mx-auto">
+      <div className="blog-view-header">
+        <FollowerList/>
+        <p style={{color:'rgb(90, 90, 90)'}}>{blogPost?.created_at}</p>
+      </div>
       <div
         className="p-4 rounded-md max-w-3xl mx-auto mt-2"
         dangerouslySetInnerHTML={{ __html: blogPost?.content || '' }}
       />
+    </div>
   )
 }
 

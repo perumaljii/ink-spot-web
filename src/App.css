@@ -267,3 +267,13 @@ ul{
 .category-opt label{
   margin: 0px 10px 10px 10px;
 }
+
+.blog-view-header{
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #cccccd;
+  border-bottom: 1px solid #cccccd;
+  border-left: none;
+  border-right: none;
+  padding: 15px 15px 0px 15px;
+}

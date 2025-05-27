@@ -27,7 +27,8 @@ export interface BlogPost{
   category_id: number,
   content: string,
   title: string,
-  status: number
+  status: number,
+  created_at: string | null
 }
 
 export interface BlogPostList{
@@ -37,7 +38,9 @@ export interface BlogPostList{
     category_id: number,
     title: string | null,
     content: string,
-    status: string
+    status: string,
+    created_at: string,
+    created_by: string,
   }
 }
 
@@ -45,6 +48,9 @@ export interface BlogPostSummary{
  blog_post:{
   blog_id: number,
   blog_title: string | null,
-  blog_summary: string
- }
+  blog_summary: string,
+  created_at: string,
+  created_by: string,
+
+ };
 }

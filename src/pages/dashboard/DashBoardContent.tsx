@@ -51,7 +51,7 @@ const DashBoard: React.FC = () => {
 
       response.data.data.forEach((responseData: BlogPostList) => {
         const blogSummary = parseDomElement(responseData.attributes.content);
-        blogListSummary.push({blog_post: {blog_id: responseData.attributes.id, blog_title: responseData.attributes.title, blog_summary: blogSummary }})
+        blogListSummary.push({blog_post: {blog_id: responseData.attributes.id, blog_title: responseData.attributes.title, blog_summary: blogSummary, created_at: responseData.attributes.created_at, created_by: responseData.attributes.created_by }})
       })
       setBlogList(blogListSummary);
     }catch(error: unknown){
